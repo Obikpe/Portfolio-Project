@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peter Obikpe | Data Analyst Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Base styles */
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #111827; /* bg-gray-900 */
+            color: #E5E7EB; /* text-gray-200 */
+        }
+        
+        /* Custom Components */
+        .section-title { 
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 3rem;
+            text-align: center; 
+        }
+        .skill-badge { 
+            display: inline-flex;
+            align-items: center;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .project-card { 
+            background-color: #374151; /* bg-gray-700 */
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            transition-property: all;
+            transition-duration: 300ms;
+            border-top-width: 4px;
+            border-color: #A855F7; /* border-fuchsia-500 */
+            margin-bottom: 1rem;
+        }
+        .project-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .card-title { 
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .card-summary { 
+            color: #D1D5DB;
+            font-size: 1rem;
+        }
+        .card-tags { 
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .tool-tag { 
+            font-size: 0.75rem;
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+            background-color: #4B5563;
+            color: #F3F4F6;
+            border-radius: 9999px;
+            font-weight: 500;
+        }
+        .card-links { 
+            display: flex;
+            justify-content: space-between;
+            padding-top: 0.75rem;
+            border-top: 1px solid #4B5563;
+            margin-top: 1rem;
+        }
+        .primary-link { 
+            color: #EC4899;
+            font-weight: 600;
+            transition-property: color;
+            transition-duration: 150ms;
+        }
+        .primary-link:hover {
+            color: #E879F9;
+        }
+        .secondary-link { 
+            color: #9CA3AF;
+            transition-property: color;
+            transition-duration: 150ms;
+        }
+        .secondary-link:hover {
+            color: #ffffff;
+        }
+        .filter-btn { 
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #ffffff;
+            background-color: #4B5563;
+            transition-property: background-color;
+            transition-duration: 200ms;
+        }
+        .filter-btn:hover:not(.active-filter) {
+            background-color: #374151;
+        }
+        .active-filter { 
+            background-color: #EC4899;
+            color: #fff;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+        /* Fixed Back Button */
+        .back-btn { 
+            position: fixed; 
+            top: 20px; 
+            left: 20px; 
+            width: 40px; 
+            height: 40px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 20px; 
+            color: #1F2937;
+            background: #ffffff; 
+            border-radius: 50%; 
+            text-decoration: none; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+            transition: background 0.2s, transform 0.2s; 
+            z-index: 1000;
+            opacity: 0.9;
+        }
+        .back-btn:hover { background: #E5E7EB; transform: scale(1.05); }
+
+        /* --- Floating/Draggable WhatsApp Button Style --- */
+        .whatsapp-btn {
+            position: fixed;
+            cursor: grab;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            font-size: 28px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            transition: background-color 0.3s, transform 0.2s;
+            z-index: 1001;
+        }
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* WhatsApp Shake/Grow Animation */
+        @keyframes shake-and-grow {
+            0% { transform: scale(1) rotate(0deg); }
+            10% { transform: scale(1.1) rotate(5deg); }
+            20% { transform: scale(1.1) rotate(-5deg); }
+            30% { transform: scale(1.1) rotate(5deg); }
+            40% { transform: scale(1.1) rotate(-5deg); }
+            50% { transform: scale(1.1) rotate(0deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .whatsapp-btn.shake {
+            animation: shake-and-grow 1.5s ease-in-out;
+        }
+
+        /* --- Floating WhatsApp Pop-up Styles (UPDATED) --- */
+        .whatsapp-popup {
+            position: fixed;
+            /* Removed fixed bottom/right. Position is now set by JS using top/left. */
+            background-color: #f7fee7; /* Light background for contrast */
+            color: #1f2937;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+            width: 250px;
+            opacity: 0; /* Initially hidden */
+            visibility: hidden;
+            transform: scale(0.9);
+            transition: all 0.5s ease;
+            z-index: 1000;
+        }
+        .whatsapp-popup.show {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+        .whatsapp-popup-close {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #9CA3AF;
+            transition: color 0.2s;
+        }
+        .whatsapp-popup-close:hover {
+            color: #4B5563;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <header class="bg-gray-800 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="ProfessionalPasspor.jpeg" class="text-2xl font-extrabold text-fuchsia-500 tracking-wider">
+                Peter Obikpe, BSc(ED) Math
+            </a>
+            <nav id="desktop-nav" class="hidden md:flex space-x-8 nav-links">
+                <a href="#about" class="hover:text-fuchsia-500 transition-colors duration-200 font-medium">About</a>
+                <a href="#skills" class="hover:text-fuchsia-500 transition-colors duration-200 font-medium">Expertise</a>
+                <a href="#projects" class="hover:text-fuchsia-500 transition-colors duration-200 font-medium">Impact Projects</a>
+                <a href="#contact" class="hover:text-fuchsia-500 transition-colors duration-200 font-medium">Contact</a>
+            </nav>
+            
+            <button id="menu-btn" class="md:hidden text-gray-400 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav id="mobile-menu" class="hidden md:hidden bg-gray-800 shadow-lg pb-4">
+             <a href="#about" class="block py-2 px-4 text-gray-200 hover:bg-gray-700">About</a>
+             <a href="#skills" class="block py-2 px-4 text-gray-200 hover:bg-gray-700">Expertise</a>
+             <a href="#projects" class="block py-2 px-4 text-gray-200 hover:bg-gray-700">Impact Projects</a>
+             <a href="#contact" class="block py-2 px-4 text-gray-200 hover:bg-gray-700">Contact</a>
+        </nav>
+    </header>
+    
+    <main>
+        <a href="#" id="spa-back-btn" class="back-btn" aria-label="Go back to homepage" style="display: none;">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+
+        <div id="project-detail-container">
+            </div>
+
+        <div id="portfolio-content-wrapper">
+            <section id="hero" class="bg-fuchsia-900 text-white py-24 md:py-32 text-center">
+                <div class="container mx-auto px-4">
+                    <h1 class="text-5xl md:text-6xl font-extrabold mb-4">
+                        Peter Obikpe: Data Analyst | Quantifying Success with Precision
+                    </h1>
+                    <p class="text-xl md:text-2xl font-light mb-10 max-w-4xl mx-auto">
+                        A <b>Mathematics</b> graduate (BSc(ED)), accomplished <b>Data Analytics Instructor</b>, and Google Certified Data Analyst, specializing in <b>SQL</b>, <b>Power BI</b>, and <b>Python</b> to transform complex data into measurable business outcomes.
+                    </p>
+                    <div class="flex justify-center space-x-6">
+                        <a href="#projects" class="bg-white text-fuchsia-600 py-3 px-8 rounded-full text-lg font-bold hover:bg-gray-100 transition-all duration-300 shadow-xl">
+                            Explore Measurable Results
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="py-16 md:py-24 bg-gray-800">
+                <div class="container mx-auto px-4 max-w-5xl">
+                    <h2 class="section-title">My Value Proposition</h2>
+                    <div class="grid md:grid-cols-3 gap-10 items-center">
+                        <div class="md:col-span-2 text-lg space-y-5 text-gray-200">
+                            <p>
+                                I am a career-transitioning Data Analyst who couples deep analytical skills with a foundational <b>BSc(ED) in Mathematics</b>. This background ensures every insight I generate is statistically sound, logically consistent, and rigorously tested.
+                            </p>
+                            <p>
+                                As a former teacher and current <b>Data Analytics Instructor</b>, I excel at communicating complex findings. My track record includes developing dashboards to track sales and profitability trends and using analysis to <b>improve student test scores by 15%</b>. I am skilled in <b>data preprocessing, EDA, dashboard development, and workflow automation</b>.
+                            </p>
+                            <p>
+                                I hold a <b>Google Professional Data Analytics Certificate</b> and leverage my instructional experience to effectively teach complex concepts in <b>Python</b>, <b>SQL</b>, and <b>Power BI</b>, demonstrating not only technical expertise but also strong communication skills.
+                            </p>
+                        </div>
+<div>
+<img src="ProfessionalPasspor.jpeg" 
+     alt="Peter Obikpe Professional Portrait" 
+     class="w-48 h-48 object-cover rounded-full mx-auto border-4 border-fuchsia-500 shadow-lg"
+>
+</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills" class="py-16 md:py-24 bg-gray-900">
+                <div class="container mx-auto px-4">
+                    <h2 class="section-title">Technical Expertise & Core Stack</h2>
+                    <div class="max-w-4xl mx-auto">
+                        <h3 class="text-xl font-bold text-white mb-4 mt-6 border-b border-gray-700 pb-2">Programming & Querying</h3>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <span class="skill-badge bg-green-900 text-green-300"><i class="fas fa-database mr-2"></i>SQL (Joins, CTEs, Data Manipulation)</span>
+                            <span class="skill-badge bg-yellow-900 text-yellow-300"><i class="fab fa-python mr-2"></i>Python (Pandas, Numpy, Matplotlib)</span>
+                            <span class="skill-badge bg-purple-900 text-purple-300"><i class="fas fa-code mr-2"></i>R (Basic Data Exploration)</span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-4 mt-8 border-b border-gray-700 pb-2">Analysis & Visualization</h3>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <span class="skill-badge bg-fuchsia-900 text-fuchsia-300"><i class="fas fa-chart-bar mr-2"></i>Microsoft Power BI</span>
+                            <span class="skill-badge bg-pink-900 text-pink-300"><i class="fas fa-file-excel mr-2"></i>Advanced Excel (Pivot Tables, VLOOKUP)</span>
+                            <span class="skill-badge bg-red-900 text-red-300"><i class="fas fa-calculator mr-2"></i>Statistical Modeling</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="py-16 md:py-24 bg-gray-800">
+                <div class="container mx-auto px-4 max-w-6xl">
+                    <h2 class="section-title">High-Impact Project Portfolio</h2>
+                    
+                    <div id="filter-container" class="mb-12 flex flex-wrap justify-center gap-3 p-4 bg-gray-900 rounded-xl max-w-4xl mx-auto shadow-inner">
+                        <button data-filter="all" class="filter-btn active-filter">All Projects</button>
+                        <button data-filter="powerbi" class="filter-btn">Power BI & DAX</button>
+                        <button data-filter="cleaning" class="filter-btn">Data Cleaning</button>
+                        <button data-filter="sql" class="filter-btn">SQL & Strategy</button>
+                    </div>
+
+                    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                        
+                        <div class="project-card" data-tools="powerbi">
+                            <h3 class="card-title">Validating +127% YoY Profit Growth (Power BI)</h3>
+                            <p class="card-summary">Developed a robust Power BI dashboard using complex <b>DAX Time Intelligence</b> to confirm and analyze a <b>+127% profit increase</b>, isolating key product categories (04, 02, 01) driving the success.</p>
+                            <div class="card-tags">
+                                <span class="tool-tag">Power BI</span>
+                                <span class="tool-tag">Advanced DAX</span>
+                                <span class="tool-tag">Financial Analysis</span>
+                            </div>
+                            <div class="card-links">
+                                <a href="project_profit_analysis.html" class="primary-link" rel="noopener noreferrer">View Full Case Study</a>
+                                <a href="https://github.com/Obikpe/QSR-Sales-Strategy-and-Profit-Optimization--Chicken-Republic" class="secondary-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                            </div>
+                        </div>
+
+                        <div class="project-card" data-tools="powerbi">
+                            <h3 class="card-title">QSR Sales Strategy & Profit Optimization (Chicken Republic)</h3>
+                            <p class="card-summary">Multi-branch sales analysis identifying seasonal trends (peak April, drop May) and comparing branch performance (<b>Victoria Island highest, Yaba lowest</b>) to inform supply chain and location strategy.</p>
+                            <div class="card-tags">
+                                <span class="tool-tag">Power BI</span>
+                                <span class="tool-tag">Market Analysis</span>
+                                <span class="tool-tag">Trend Forecasting</span>
+                            </div>
+                            <div class="card-links">
+                                <a href="project_qsr_analysis.html" class="primary-link" rel="noopener noreferrer">View Strategic Report</a>
+                                <a href="https://github.com/Obikpe/QSR-Sales-Strategy-and-Profit-Optimization--Chicken-Republic" class="secondary-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                            </div>
+                        </div>
+
+                        <div class="project-card" data-tools="python cleaning excel">
+                            <h3 class="card-title">Global Internet Usage Data Integrity Audit (Python/Excel)</h3>
+                            <p class="card-summary">Scripted an ETL workflow to handle data quality, including using <b>median imputation</b> on numerical features and removing the highly incomplete "2023" column (72% missing data).</p>
+                            <div class="card-tags">
+                                <span class="tool-tag">Python/Pandas</span>
+                                <span class="tool-tag">Data Cleansing</span>
+                                <span class="tool-tag">Quality Assurance</span>
+                            </div>
+                            <div class="card-links">
+                                <a href="project_data_cleaning.html" class="primary-link" rel="noopener noreferrer">View Data Preparation Script</a>
+                                <a href="https://github.com/Obikpe/Global-Internet-Usage-Data-Integrity-Audit-Python-Excel-" class="secondary-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                            </div>
+                        </div>
+
+                        <div class="project-card" data-tools="analysis">
+                            <h3 class="card-title">Socio-Economic Factors in Global Migration Trends</h3>
+                            <p class="card-summary">An <b>Exploratory Data Analysis</b> project applying statistical rigor to analyze the complex economic, social, and environmental drivers of migration, with a focus on <b>Sub-Saharan Africa</b>.</p>
+                            <div class="card-tags">
+                                <span class="tool-tag">Exploratory Analysis</span>
+                                <span class="tool-tag">Statistical Rigor</span>
+                                <span class="tool-tag">Data Storytelling</span>
+                            </div>
+                            <div class="card-links">
+                                <a href="project_migration_trends.html" class="primary-link" rel="noopener noreferrer">Explore Findings</a>
+                                <a href="#" class="secondary-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                            </div>
+                        </div>
+
+                        <div class="project-card" data-tools="sql excel analysis">
+                            <h3 class="card-title">COVID-19 Global Health Tracking Analysis</h3>
+                            <p class="card-summary">A high-stakes data analysis project where large datasets were queried and processed using <b>SQL</b> and <b>Excel</b> to create visualizations tracking key public health metrics: cases, death rates, and vaccination progress.</p>
+                            <div class="card-tags">
+                                <span class="tool-tag">SQL</span>
+                                <span class="tool-tag">Excel</span>
+                                <span class="tool-tag">Public Health</span>
+                            </div>
+                            <div class="card-links">
+                                <a href="#" class="primary-link" rel="noopener noreferrer">View Dashboard/Report</a>
+                                <a href="#" class="secondary-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="py-16 md:py-24 bg-fuchsia-900 text-white text-center">
+                <div class="container mx-auto px-4 max-w-2xl">
+                    <h2 class="text-4xl font-extrabold mb-4">Ready for an Analyst with Precision?</h2>
+                    <p class="text-xl font-light mb-8">
+                        Connect with me to discuss how my analytical rigor can immediately drive your business forward.
+                    </p>
+                    <div class="flex justify-center space-x-6">
+                        <a href="mailto:obikpepeter808@gmail.com" class="bg-white text-fuchsia-600 hover:bg-gray-100 py-3 px-6 rounded-full text-lg font-bold transition-colors shadow-lg">
+                            <i class="fas fa-envelope mr-2"></i> Email Me
+                        </a>
+                        <a href="https://www.linkedin.com/in/peter-obikpe" target="_blank" rel="noopener noreferrer" class="bg-fuchsia-500 text-white hover:bg-fuchsia-400 py-3 px-6 rounded-full text-lg font-bold transition-colors shadow-lg">
+                            <i class="fab fa-linkedin mr-2"></i> LinkedIn
+                        </a>
+                        <a href="https://github.com/Obikpe" target="_blank" rel="noopener noreferrer" class="bg-gray-700 text-white hover:bg-gray-600 py-3 px-6 rounded-full text-lg font-bold transition-colors shadow-lg">
+                            <i class="fab fa-github mr-2"></i> GitHub</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <div id="whatsapp-popup" class="whatsapp-popup">
+        <span id="popup-close-btn" class="whatsapp-popup-close">&times;</span>
+        <p class="font-bold mb-1">👋 Hi there!</p>
+        <p class="text-sm">I'm Peter, your data analyst. Let's chat about your project!</p>
+        <div class="mt-2 text-right">
+            <a href="https://wa.me/2349021972123?text=Hi%20Peter%2C%20I%20have%20a%20project%20I'd%20like%20to%20discuss." 
+               class="inline-block text-xs font-semibold text-green-600 hover:text-green-500"
+               target="_blank" rel="noopener noreferrer">
+                Send a Message
+            </a>
+        </div>
+    </div>
+
+    <a href="https://wa.me/2349021972123?text=How%20can%20we%20help%20you%20today%3F" 
+       id="whatsapp-float-btn"
+       class="whatsapp-btn" 
+       style="bottom: 20px; right: 20px;"
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Chat with Peter on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="bg-gray-900 text-gray-500 py-6 text-center">
+        <p class="text-sm">&copy; <script>document.write(new Date().getFullYear())</script> Peter Obikpe | Data Analyst Portfolio. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const detailContainer = document.getElementById('project-detail-container');
+            const portfolioWrapper = document.getElementById('portfolio-content-wrapper');
+            const projectLinks = document.querySelectorAll('#projects-grid a.primary-link[href$=".html"]'); 
+            const spaBackBtn = document.getElementById('spa-back-btn');
+            
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            const whatsappBtn = document.getElementById('whatsapp-float-btn');
+            const popup = document.getElementById('whatsapp-popup');
+            const popupCloseBtn = document.getElementById('popup-close-btn');
+
+            const filterButtons = document.querySelectorAll('#filter-container .filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+
+            // --- WhatsApp Animation Logic ---
+            function animateWhatsAppButton() {
+                whatsappBtn.classList.add('shake');
+                setTimeout(() => {
+                    whatsappBtn.classList.remove('shake');
+                }, 1500);
+            }
+            setInterval(animateWhatsAppButton, 5000);
+            // -------------------------------------
+
+            // --- WhatsApp Pop-up Logic (FIXED FOR DRAG & TIMING) ---
+
+            // Function to calculate and apply the pop-up's position
+            function updatePopupPosition() {
+                const buttonRect = whatsappBtn.getBoundingClientRect();
+                const popupWidth = popup.offsetWidth;
+                const popupHeight = popup.offsetHeight;
+                const margin = 15; // Space between button and popup
+
+                // 1. Calculate Top position (above the button)
+                // button's top minus popup height minus margin
+                let newTop = buttonRect.top - popupHeight - margin;
+
+                // 2. Calculate Left position (align the right side of the popup with the right side of the button)
+                // button's right edge minus popup width
+                let newLeft = buttonRect.right - popupWidth;
+
+                // 3. Safety check: Don't go off the top edge (if so, place it below the button)
+                if (newTop < margin) { 
+                    newTop = buttonRect.bottom + margin;
+                }
+
+                // 4. Safety check: Don't go off the left edge
+                if (newLeft < margin) {
+                    newLeft = margin;
+                }
+                
+                // 5. Apply calculated position
+                popup.style.top = `${newTop}px`;
+                popup.style.left = `${newLeft}px`;
+            }
+
+            function showPopup() {
+                updatePopupPosition(); // Set position before showing
+                popup.classList.add('show');
+            }
+
+            function hidePopup() {
+                popup.classList.remove('show');
+            }
+
+            // Show the pop-up after 7 seconds
+            setTimeout(showPopup, 7000); // 7000 milliseconds = 7 seconds
+
+            // Close the pop-up when the 'x' is clicked
+            popupCloseBtn.addEventListener('click', hidePopup);
+            // -------------------------------------
+
+            // --- Project Filtering Logic ---
+            filterButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const filter = e.target.getAttribute('data-filter');
+
+                    // 1. Update active class
+                    filterButtons.forEach(btn => btn.classList.remove('active-filter'));
+                    e.target.classList.add('active-filter');
+
+                    // 2. Filter projects
+                    projectCards.forEach(card => {
+                        const tools = card.getAttribute('data-tools') || '';
+                        if (filter === 'all' || tools.includes(filter)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            // -------------------------------------
+
+
+            // --- Draggable WhatsApp Button Logic (FIXED & ROBUST) ---
+            let isDragging = false;
+            let startX = 0;
+            let startY = 0;
+            
+            // 1. Convert initial bottom/right fixed position to top/left fixed position 
+            //    for accurate dragging. 
+            const rect = whatsappBtn.getBoundingClientRect();
+            whatsappBtn.style.top = rect.top + 'px';
+            whatsappBtn.style.left = rect.left + 'px';
+            whatsappBtn.style.bottom = 'auto'; 
+            whatsappBtn.style.right = 'auto'; 
+
+            function dragMouseDown(e) {
+                e.preventDefault(); // Prevent text selection
+                if (e.button !== 0) return;
+
+                isDragging = false; 
+                startX = e.clientX;
+                startY = e.clientY;
+                
+                // Attach event listeners to the document to handle release globally
+                document.addEventListener('mousemove', elementDrag);
+                document.addEventListener('mouseup', closeDragElement);
+                
+                whatsappBtn.style.cursor = 'grabbing';
+            }
+
+            function elementDrag(e) {
+                // If movement exceeds 5 pixels in any direction, it's a drag
+                if (Math.abs(e.clientX - startX) > 5 || Math.abs(e.clientY - startY) > 5) {
+                    isDragging = true;
+                }
+                
+                // Calculate element position based on cursor position minus half of button size
+                let newTop = e.clientY - (whatsappBtn.offsetHeight / 2);
+                let newLeft = e.clientX - (whatsappBtn.offsetWidth / 2);
+
+                // Boundary check to keep button within the viewport
+                const containerWidth = window.innerWidth;
+                const containerHeight = window.innerHeight;
+                const elementWidth = whatsappBtn.offsetWidth;
+                const elementHeight = whatsappBtn.offsetHeight;
+
+                newTop = Math.max(0, Math.min(newTop, containerHeight - elementHeight));
+                newLeft = Math.max(0, Math.min(newLeft, containerWidth - elementWidth));
+
+                whatsappBtn.style.top = newTop + "px";
+                whatsappBtn.style.left = newLeft + "px";
+                
+                // NEW: Update pop-up position in real-time if it's visible
+                if (popup.classList.contains('show')) {
+                    updatePopupPosition();
+                }
+            }
+
+            function closeDragElement() {
+                // Crucially, remove the global event handlers immediately upon mouse up
+                document.removeEventListener('mousemove', elementDrag);
+                document.removeEventListener('mouseup', closeDragElement);
+                whatsappBtn.style.cursor = 'grab';
+            }
+            
+            // 1. Start drag on mousedown
+            whatsappBtn.addEventListener('mousedown', dragMouseDown);
+
+            // 2. Prevent link action only if a drag occurred on the final 'click' event
+            whatsappBtn.addEventListener('click', (e) => {
+                if (isDragging) {
+                    e.preventDefault(); // Stop the link from opening if the button was dragged
+                }
+                // isDragging is reset at the start of the next mousedown
+            });
+            // ---------------------------------------------------
+
+
+            // Central function to switch back to the main portfolio view
+            function showPortfolioView() {
+                detailContainer.innerHTML = '';
+                portfolioWrapper.style.display = 'block';
+                spaBackBtn.style.display = 'none';
+                
+                desktopNav.classList.remove('hidden');
+                desktopNav.classList.add('md:flex');
+                mobileMenu.style.display = 'none';
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                history.pushState(null, 'Portfolio Home', 'index.html');
+            }
+
+            // 1. Attach handler to the permanent back button
+            spaBackBtn.addEventListener('click', (e) => {
+                e.preventDefault(); 
+                showPortfolioView();
+            });
+
+            // Function to load and display the project content
+            async function loadProjectContent(url) {
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    const htmlText = await response.text();
+                    
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(htmlText, 'text/html');
+
+                    const headerContent = doc.querySelector('header');
+                    const mainContent = doc.querySelector('main');
+
+                    // Clear existing and hide the main portfolio wrapper
+                    detailContainer.innerHTML = '';
+                    portfolioWrapper.style.display = 'none';
+                    
+                    // HIDE the main navigation links in the sticky header
+                    desktopNav.classList.remove('md:flex');
+                    desktopNav.classList.add('hidden');
+                    mobileMenu.style.display = 'none';
+                    
+                    spaBackBtn.style.display = 'flex'; // Show the fixed back button
+
+                    if (headerContent && mainContent) {
+                        // 1. Insert the project content
+                        detailContainer.appendChild(headerContent);
+                        detailContainer.appendChild(mainContent);
+                        
+                        // 2. Override any back-btn links *inside* the loaded content
+                        detailContainer.querySelectorAll('.back-btn').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                showPortfolioView();
+                            });
+                        });
+
+                        // 3. Scroll and update URL
+                        detailContainer.scrollIntoView({ behavior: 'smooth' });
+                        history.pushState(null, doc.title, `index.html?project=${url}`);
+                    } else {
+                        // Error handling
+                        detailContainer.innerHTML = '<p class="text-red-500 p-8 text-center">Error: Could not find project content (header or main section).</p>';
+                        spaBackBtn.style.display = 'none'; 
+                        showPortfolioView();
+                    }
+
+                } catch (error) {
+                    console.error('Failed to load project content:', error);
+                    detailContainer.innerHTML = `<p class="text-red-500 p-8 text-center">Failed to load project details for ${url}.</p>`;
+                    spaBackBtn.style.display = 'none'; 
+                    showPortfolioView();
+                }
+            }
+
+            // 3. Attach the event listener to all project links
+            projectLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault(); 
+                    const projectUrl = link.getAttribute('href');
+                    loadProjectContent(projectUrl);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

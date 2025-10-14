@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Socio-Economic Factors in Global Migration Trends</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .project-section { @apply bg-white p-6 md:p-10 rounded-xl shadow-lg mb-12 border-t-4 border-purple-600; }
+        .metric-box { @apply bg-purple-50 p-6 rounded-lg text-center shadow-inner; }
+        .back-btn { 
+            position: fixed; top: 20px; left: 20px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; 
+            font-size: 20px; color: #333; background: #ffffff; border-radius: 50%; text-decoration: none; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: background 0.2s, transform 0.2s; z-index: 1000;
+        }
+        .back-btn:hover { background: #ede9fe; transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <a href="index.html" class="back-btn" aria-label="Go back to portfolio homepage">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <header class="bg-purple-600 text-white py-16">
+        <div class="container mx-auto px-4 max-w-4xl text-center">
+            <span class="text-sm font-semibold uppercase tracking-widest opacity-80">Exploratory Data Analysis (EDA)</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold mt-2">
+                Socio-Economic Factors in Global Migration
+            </h1>
+            <p class="mt-4 text-xl font-light opacity-90">
+                Applying rigorous statistical and visualization techniques to uncover correlation and causality in complex global human movement data.
+            </p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-16 max-w-4xl">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="metric-box">
+                <p class="text-sm text-gray-600 font-medium">Dataset Scope</p>
+                <p class="text-3xl font-bold text-purple-600 mt-1">Multi-Decade, Global</p>
+            </div>
+            <div class="metric-box">
+                <p class="text-sm text-gray-600 font-medium">Core Method</p>
+                <p class="text-3xl font-bold text-purple-600 mt-1">EDA & Correlation</p>
+            </div>
+            <div class="metric-box">
+                <p class="text-sm text-gray-600 font-medium">Skills Highlighted</p>
+                <p class="text-xl font-bold text-purple-600 mt-1">Data Storytelling, Hypothesis Testing</p>
+            </div>
+        </div>
+
+        <section class="project-section">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                <i class="fas fa-globe-americas text-purple-500 mr-3"></i> The Complex Inquiry
+            </h2>
+            <p class="text-lg text-gray-700 space-y-4">
+                The objective was to move beyond simple statistics and use a multi-variable dataset to statistically confirm or reject common hypotheses about migration (e.g., is unemployment a stronger driver than political stability?). This required a disciplined approach to handle complex, often highly correlated, features.
+            </p>
+        </section>
+
+        <section class="project-section">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                <i class="fas fa-chart-line text-purple-500 mr-3"></i> The Statistical Solution
+            </h2>
+            <p class="text-lg text-gray-700 mb-6">
+                I employed Python-based statistical tools to analyze and communicate complex relationships in the data.
+            </p>
+            <ul class="list-disc list-inside text-lg text-gray-700 space-y-2 bg-gray-50 p-6 rounded-lg">
+                <li><strong class="text-purple-600">Correlation Matrix:</strong> Generated a matrix and heatmap to identify multicollinearity between potential driving factors (e.g., GDP vs. Education Spend).</li>
+                <li><strong class="text-purple-600">Regional Subsetting:</strong> Focused the analysis on specific regions (like Sub-Saharan Africa) to provide targeted, meaningful insights instead of generic global observations.</li>
+                <li><strong class="text-purple-600">Hypothesis Refinement:</strong> Used visualization (scatter plots, box plots) to test and refine initial hypotheses, ensuring conclusions were backed by statistical evidence.</li>
+            </ul>
+        </section>
+
+        <section class="project-section">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                <i class="fas fa-bullhorn text-purple-500 mr-3"></i> Key Findings & Data Story
+            </h2>
+            <p class="text-lg text-gray-700 space-y-4">
+                The analysis provided a clear narrative: **Environmental factors, while often secondary, showed the sharpest correlation increase** with migration intent over the last decade. This conclusion provided a new, actionable dimension for humanitarian and economic policy discussion.
+            </p>
+            <div class="mt-6 text-center">
+                <div class="bg-gray-200 h-64 flex items-center justify-center rounded-lg border border-gray-400 text-gray-600 font-medium">
+                    [Heatmap Mockup: Correlation Matrix of Migration Drivers]
+                </div>
+                <p class="text-sm text-gray-500 mt-2">Visualization: Correlation Heatmap highlighting key relationships.</p>
+            </div>
+        </section>
+        
+        <div class="text-center mt-16 p-8 bg-purple-700 rounded-xl shadow-2xl">
+            <h3 class="text-3xl font-bold text-white mb-4">Explore the Full Data Story</h3>
+            <p class="text-lg text-purple-100 mb-6">Review the methodology and source code for this strategic analysis.</p>
+            <a href="#" class="bg-yellow-300 text-gray-900 py-3 px-8 rounded-full text-lg font-bold hover:bg-yellow-400 transition-colors shadow-lg">
+                <i class="fab fa-github mr-2"></i> View GitHub Repository
+            </a>
+        </div>
+    </main>
+</body>
+</html>

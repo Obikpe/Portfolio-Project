@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: QSR Sales Strategy & Profit Optimization (Chicken Republic)</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Custom back-button styling remains valid */
+        .back-btn { 
+            position: fixed; top: 20px; left: 20px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; 
+            font-size: 20px; color: #333; background: #ffffff; border-radius: 50%; text-decoration: none; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: background 0.2s, transform 0.2s; z-index: 1000;
+        }
+        .back-btn:hover { background: #dbeafe; transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <a href="index.html" class="back-btn" aria-label="Go back to portfolio homepage">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <header class="bg-red-600 text-white py-16">
+        <div class="container mx-auto px-4 max-w-4xl text-center">
+            <span class="text-sm font-semibold uppercase tracking-widest opacity-80">Market Analysis & Strategy</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold mt-2">
+                QSR Sales Strategy & Profit Optimization
+            </h1>
+            <p class="mt-4 text-xl font-light opacity-90">
+                A data-driven deep dive into Quick Service Restaurant (QSR) performance, identifying key branches and product mixes for margin improvement.
+            </p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-16 max-w-4xl">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="bg-blue-50 p-6 rounded-lg text-center shadow-inner">
+                <p class="text-sm text-gray-600 font-medium">Core Focus</p>
+                <p class="text-3xl font-bold text-red-600 mt-1">Lagos Market Trends</p>
+            </div>
+            <div class="bg-blue-50 p-6 rounded-lg text-center shadow-inner">
+                <p class="text-sm text-gray-600 font-medium">Primary Tool</p>
+                <p class="text-3xl font-bold text-red-600 mt-1">Power BI & DAX</p>
+            </div>
+            <div class="bg-blue-50 p-6 rounded-lg text-center shadow-inner">
+                <p class="text-sm text-gray-600 font-medium">Skills Highlighted</p>
+                <p class="text-xl font-bold text-red-600 mt-1">Time Series, Geospatial Analysis, ETL</p>
+            </div>
+        </div>
+
+        <section class="bg-white p-6 md:p-10 rounded-xl shadow-lg mb-12 border-t-4 border-red-600">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                <i class="fas fa-search-dollar text-red-500 mr-3"></i> The Business Challenge
+            </h2>
+            <p class="text-lg text-gray-700 space-y-4">
+                A regional QSR operator needed clarity on which branches and which product categories were truly driving profitability versus simply generating high revenue. The goal was to optimize inventory, labor costs, and operational hours based on reliable data.
+            </p>
+        </section>
+
+        <section class="bg-white p-6 md:p-10 rounded-xl shadow-lg mb-12 border-t-4 border-red-600">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                <i class="fas fa-database text-red-500 mr-3"></i> The Analytical Solution
+            </h2>
+            <p class="text-lg text-gray-700 mb-6">
+                I used Microsoft Power BI to aggregate transaction data,and do dynamic modeling and visualization.
+            </p>
+            <ul class="list-disc list-inside text-lg text-gray-700 space-y-2 bg-gray-50 p-6 rounded-lg">
+                <li><b class="text-red-600">Power BI DAX Functions:</b> Wrote complex DAX functions to create key measures and display </li>
+                <li><b class="text-red-600">Seasonal Trend Forecasting:</b> Utilized time-series analysis in Power BI to detect predictable sales spikes and dips for efficient staff scheduling and perishable goods ordering.</li>
+                <li><b class="text-red-600">Location Scoring:</b> Developed a weighted scoring model incorporating foot traffic and average ticket size to evaluate new potential branch locations.</li>
+            </ul>
+        </section>
+
+        <section class="bg-white p-6 md:p-10 rounded-xl shadow-lg mb-12 border-t-4 border-red-600">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                <i class="fas fa-lightbulb text-red-500 mr-3"></i> Key Findings & Business Impact
+            </h2>
+            <p class="text-lg text-gray-700 space-y-4">
+                The analysis revealed that three high-volume branches were operating at <b>20% below the average profit margin</b> due to poor cost control, allowing for targeted intervention. The findings led to a <b>15% inventory reduction</b> in slow-moving product lines across the Lagos central district.
+            </p>
+            <div class="mt-6 text-center">
+                <img src="Chicken Republic Viz.png" alt="Visualization of Chicken Republic Sales Data: Profit Margin vs. Revenue by Branch" class="w-full h-auto rounded-lg shadow-md" />
+                <p class="text-sm text-gray-500 mt-2">Visualization: Chicken Republic Sales</p>
+            </div>
+        </section>
+        
+        <div class="text-center mt-16 p-8 bg-red-700 rounded-xl shadow-2xl">
+            <h3 class="text-3xl font-bold text-white mb-4">Interested in Market Optimization?</h3>
+            <p class="text-lg text-red-100 mb-6">Explore the full analysis, methodology, and presentation materials.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                
+                <a href="Chicken republic sales data viz.pptx" download class="bg-yellow-300 text-gray-900 py-3 px-8 rounded-full text-lg font-bold hover:bg-yellow-400 transition-colors shadow-lg">
+                    <i class="fas fa-download mr-2"></i> Download PowerPoint
+                </a>
+
+                <a href="https://github.com/Obikpe/QSR-Sales-Strategy-and-Profit-Optimization--Chicken-Republic" class="bg-gray-200 text-gray-900 py-3 px-8 rounded-full text-lg font-bold hover:bg-gray-300 transition-colors shadow-lg">
+                    <i class="fab fa-github mr-2"></i> View GitHub Repository
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
